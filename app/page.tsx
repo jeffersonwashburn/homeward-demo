@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 
 export default function WelcomePage() {
   return (
     <main className="flex min-h-screen flex-col justify-between bg-gradient-to-b from-indigo-50 to-white px-6 py-10">
       <div />
       <div className="flex flex-col items-center text-center">
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-2xl font-bold text-white shadow-sm shadow-accent/30">
-          H
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-white shadow-sm shadow-accent/30">
+          <Logo className="h-8 w-8" />
         </div>
         <h1 className="text-3xl font-bold text-slate-900">Homeward</h1>
         <p className="mt-3 max-w-[280px] text-[15px] text-slate-500">

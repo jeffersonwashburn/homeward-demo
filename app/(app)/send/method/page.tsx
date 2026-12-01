@@ -15,6 +15,12 @@ const TYPE_ICON: Record<PayoutMethodType, typeof IconBank> = {
   cash: IconCash,
 };
 
+const TYPE_BADGE: Record<PayoutMethodType, string> = {
+  bank: "bg-accent/10 text-accent",
+  wallet: "bg-graphite/10 text-graphite",
+  cash: "bg-emerald-50 text-emerald-600",
+};
+
 export default function SendMethodPage() {
   const router = useRouter();
   const { country, setMethod } = useSendFlow();
@@ -47,7 +53,9 @@ export default function SendMethodPage() {
                 }}
                 className="flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-4 text-left ring-1 ring-slate-100 active:scale-[0.98]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent">
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-full ${TYPE_BADGE[m.type]}`}
+                >
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="flex-1">

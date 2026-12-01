@@ -59,11 +59,11 @@ export default function PayrollDepositPage() {
           <div className="mt-3 grid grid-cols-2 gap-3">
             <Card className="text-center">
               <p className="text-[12px] text-slate-500">To Homeward</p>
-              <p className="mt-1 text-[16px] font-bold text-slate-900">${toHomeward.toFixed(2)}</p>
+              <p className="mt-1 text-[16px] font-bold text-accent">${toHomeward.toFixed(2)}</p>
             </Card>
             <Card className="text-center">
               <p className="text-[12px] text-slate-500">To your bank</p>
-              <p className="mt-1 text-[16px] font-bold text-slate-900">${toOwnBank.toFixed(2)}</p>
+              <p className="mt-1 text-[16px] font-bold text-graphite">${toOwnBank.toFixed(2)}</p>
             </Card>
           </div>
           <p className="mt-2 text-[12px] text-slate-400">

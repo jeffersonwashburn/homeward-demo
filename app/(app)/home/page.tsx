@@ -33,7 +33,9 @@ export default function HomePage() {
             href="/payroll"
             className="rounded-2xl bg-white px-4 py-4 text-left ring-1 ring-slate-100 active:scale-[0.98]"
           >
-            <IconPayroll className="h-6 w-6 text-accent" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-graphite/10 text-graphite">
+              <IconPayroll className="h-5 w-5" />
+            </span>
             <p className="mt-2 text-[14px] font-semibold text-slate-900">Set up payroll</p>
           </Link>
         </div>
@@ -43,7 +45,7 @@ export default function HomePage() {
           className="block rounded-2xl bg-white px-4 py-4 ring-1 ring-slate-100 active:scale-[0.98]"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-600">
               <IconLending className="h-5 w-5" />
             </span>
             <div className="flex-1">
@@ -59,23 +61,37 @@ export default function HomePage() {
             Recent activity
           </h2>
           <Card padded={false} className="divide-y divide-slate-100">
-            {transactions.map((t) => (
-              <div key={t.id} className="flex items-center justify-between gap-3 px-4 py-3.5">
-                <div>
-                  <p className="text-[14px] font-medium text-slate-900">{t.label}</p>
-                  <p className="text-[12px] text-slate-500">
-                    {t.detail} · {t.date}
+            {transactions.map((t) => {
+              const isCredit = t.amount >= 0;
+              return (
+                <div key={t.id} className="flex items-center gap-3 px-4 py-3.5">
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                      isCredit ? "bg-emerald-50 text-emerald-600" : "bg-graphite/10 text-graphite"
+                    }`}
+                  >
+                    {isCredit ? (
+                      <IconPayroll className="h-4 w-4" />
+                    ) : (
+                      <IconSend className="h-4 w-4" />
+                    )}
+                  </span>
+                  <div className="flex-1">
+                    <p className="text-[14px] font-medium text-slate-900">{t.label}</p>
+                    <p className="text-[12px] text-slate-500">
+                      {t.detail} · {t.date}
+                    </p>
+                  </div>
+                  <p
+                    className={`text-[14px] font-semibold ${
+                      isCredit ? "text-emerald-600" : "text-slate-900"
+                    }`}
+                  >
+                    {isCredit ? "+" : "-"}${Math.abs(t.amount).toFixed(2)}
                   </p>
                 </div>
-                <p
-                  className={`text-[14px] font-semibold ${
-                    t.amount < 0 ? "text-slate-900" : "text-emerald-600"
-                  }`}
-                >
-                  {t.amount < 0 ? "-" : "+"}${Math.abs(t.amount).toFixed(2)}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </Card>
         </div>
       </main>
