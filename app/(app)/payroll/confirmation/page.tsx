@@ -55,7 +55,7 @@ export default function PayrollConfirmationPage() {
         <button
           type="button"
           onClick={handleCopy}
-          className="mt-4 flex items-center gap-2 rounded-2xl bg-accent/10 px-4 py-2.5 text-[14px] font-semibold text-accent"
+          className="mt-4 flex items-center gap-2 rounded-2xl bg-indigo-100 px-4 py-2.5 text-[14px] font-semibold text-accent"
         >
           <IconCopy className="h-4 w-4" />
           {copied ? "Copied!" : "Copy details"}

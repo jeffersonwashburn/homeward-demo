@@ -83,7 +83,7 @@ export default function LendingPage() {
             <Row label="Est. monthly payment*" value={`$${(requested * 0.045).toFixed(2)}`} />
           </Card>
 
-          <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2.5 text-left text-[12px] leading-snug text-amber-800">
+          <p className="mt-3 rounded-xl bg-amber-100 px-3 py-2.5 text-left text-[12px] leading-snug text-amber-800">
             Sample APR ({APR_SAMPLE}%) and terms are for demonstration only. Not an offer.
           </p>
 

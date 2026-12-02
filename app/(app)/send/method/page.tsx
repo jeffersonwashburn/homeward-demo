@@ -16,9 +16,9 @@ const TYPE_ICON: Record<PayoutMethodType, typeof IconBank> = {
 };
 
 const TYPE_BADGE: Record<PayoutMethodType, string> = {
-  bank: "bg-accent/10 text-accent",
-  wallet: "bg-graphite/10 text-graphite",
-  cash: "bg-emerald-50 text-emerald-600",
+  bank: "bg-indigo-100 text-accent",
+  wallet: "bg-slate-200 text-graphite",
+  cash: "bg-emerald-100 text-emerald-700",
 };
 
 export default function SendMethodPage() {
