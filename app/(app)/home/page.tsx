@@ -4,10 +4,16 @@ import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Card } from "@/components/Card";
 import { useDemoState } from "@/lib/store";
-import { IconSend, IconPayroll, IconLending, IconChevronRight } from "@/components/icons";
+import {
+  IconSend,
+  IconPayroll,
+  IconLending,
+  IconSplit,
+  IconChevronRight,
+} from "@/components/icons";
 
 export default function HomePage() {
-  const { balance, transactions } = useDemoState();
+  const { balance, transactions, autoSplit, disableAutoSplit } = useDemoState();
 
   return (
     <>
@@ -21,6 +27,25 @@ export default function HomePage() {
           <p className="mt-1 text-[12px] text-white/70">Homeward Checking •••• 4821</p>
         </Card>
 
+        {autoSplit?.enabled && (
+          <div className="flex items-center gap-3 rounded-2xl bg-indigo-50 px-4 py-3.5 ring-1 ring-indigo-100">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+              <IconSplit className="h-4 w-4" />
+            </span>
+            <p className="flex-1 text-[13px] text-indigo-950">
+              <span className="font-bold">{autoSplit.percent}% auto-split</span> to{" "}
+              {autoSplit.methodName}, {autoSplit.countryName} every payday
+            </p>
+            <button
+              type="button"
+              onClick={disableAutoSplit}
+              className="shrink-0 text-[12px] font-bold text-accent"
+            >
+              Turn off
+            </button>
+          </div>
+        )}
+
         <div className="grid grid-cols-2 gap-3">
           <Link
             href="/send"
@@ -33,7 +58,7 @@ export default function HomePage() {
             href="/payroll"
             className="rounded-2xl bg-white px-4 py-4 text-left ring-1 ring-slate-100 active:scale-[0.98]"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-graphite/10 text-graphite">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-graphite">
               <IconPayroll className="h-5 w-5" />
             </span>
             <p className="mt-2 text-[14px] font-semibold text-slate-900">Set up payroll</p>
@@ -45,7 +70,7 @@ export default function HomePage() {
           className="block rounded-2xl bg-white px-4 py-4 ring-1 ring-slate-100 active:scale-[0.98]"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-700">
               <IconLending className="h-5 w-5" />
             </span>
             <div className="flex-1">
@@ -67,7 +92,7 @@ export default function HomePage() {
                 <div key={t.id} className="flex items-center gap-3 px-4 py-3.5">
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                      isCredit ? "bg-emerald-50 text-emerald-600" : "bg-graphite/10 text-graphite"
+                      isCredit ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-graphite"
                     }`}
                   >
                     {isCredit ? (
@@ -84,7 +109,7 @@ export default function HomePage() {
                   </div>
                   <p
                     className={`text-[14px] font-semibold ${
-                      isCredit ? "text-emerald-600" : "text-slate-900"
+                      isCredit ? "text-emerald-700" : "text-slate-900"
                     }`}
                   >
                     {isCredit ? "+" : "-"}${Math.abs(t.amount).toFixed(2)}

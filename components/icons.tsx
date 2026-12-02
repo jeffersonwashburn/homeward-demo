@@ -114,6 +114,17 @@ export function IconWallet(props: IconProps) {
   );
 }
 
+export function IconSplit(props: IconProps) {
+  return base(
+    <>
+      <path d="M12 3v5" />
+      <path d="M12 8c0 4-5 3-5 7v6" />
+      <path d="M12 8c0 4 5 3 5 7v6" />
+    </>,
+    props
+  );
+}
+
 export function IconCash(props: IconProps) {
   return base(
     <>

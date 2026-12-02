@@ -17,10 +17,18 @@ interface ProfileToggles {
   marketingEmails: boolean;
 }
 
+interface AutoSplitSettings {
+  enabled: boolean;
+  percent: number;
+  methodName: string;
+  countryName: string;
+}
+
 interface DemoState {
   balance: number;
   transactions: Transaction[];
   toggles: ProfileToggles;
+  autoSplit: AutoSplitSettings | null;
 }
 
 const DEFAULT_STATE: DemoState = {
@@ -32,6 +40,7 @@ const DEFAULT_STATE: DemoState = {
     emailStatements: true,
     marketingEmails: false,
   },
+  autoSplit: null,
 };
 
 const STORAGE_KEY = "homeward-demo-state";
@@ -39,6 +48,8 @@ const STORAGE_KEY = "homeward-demo-state";
 interface DemoStateContextValue extends DemoState {
   addSend: (totalUsd: number, methodName: string, countryName: string) => void;
   setToggle: (key: keyof ProfileToggles, value: boolean) => void;
+  enableAutoSplit: (percent: number, methodName: string, countryName: string) => void;
+  disableAutoSplit: () => void;
 }
 
 const DemoStateContext = createContext<DemoStateContextValue | null>(null);
@@ -88,8 +99,21 @@ export function DemoStateProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, toggles: { ...prev.toggles, [key]: value } }));
   };
 
+  const enableAutoSplit = (percent: number, methodName: string, countryName: string) => {
+    setState((prev) => ({
+      ...prev,
+      autoSplit: { enabled: true, percent, methodName, countryName },
+    }));
+  };
+
+  const disableAutoSplit = () => {
+    setState((prev) => ({ ...prev, autoSplit: null }));
+  };
+
   return (
-    <DemoStateContext.Provider value={{ ...state, addSend, setToggle }}>
+    <DemoStateContext.Provider
+      value={{ ...state, addSend, setToggle, enableAutoSplit, disableAutoSplit }}
+    >
       {children}
     </DemoStateContext.Provider>
   );
